@@ -17,7 +17,10 @@
   .hero .inner{padding:60px 6% 60px 9%;}
 }
 @media (max-width:899px){
-  .hero .galerie.diaporama{display:none;}
+  .hero .galerie.diaporama{
+    max-width:320px;
+    margin:0 auto 30px;
+  }
 }
 
 /* Marseille en bleu clair dans le H1 (comme la page d'accueil) */
