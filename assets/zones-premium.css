@@ -20,6 +20,39 @@
   .hero .galerie.diaporama{display:none;}
 }
 
+/* Liste de points forts dans le hero (même style que la page d'accueil) */
+.hero .liste-hero{
+  list-style:none;
+  padding:0;
+  margin:0 0 30px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.hero .liste-hero li{
+  position:relative;
+  padding-left:20px;
+  font-size:18px;
+  color:#dbe7f0;
+  margin:0;
+  line-height:1.5;
+}
+.hero .liste-hero li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.55em;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#2ab9ff;
+}
+@media (max-width:899px){
+  .hero .liste-hero{margin:0 0 20px;gap:10px;}
+  .hero .liste-hero li{font-size:15px;line-height:1.45;padding-left:16px;}
+  .hero .liste-hero li::before{width:5px;height:5px;}
+}
+
 .hero .tag{
   display:inline-block;
   padding:6px 14px;
