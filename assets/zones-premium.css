@@ -20,6 +20,9 @@
   .hero .galerie.diaporama{display:none;}
 }
 
+/* Marseille en bleu clair dans le H1 (comme la page d'accueil) */
+.hero h1 span{color:#80d3ff;}
+
 /* Liste de points forts dans le hero (même style que la page d'accueil) */
 .hero .liste-hero{
   list-style:none;
