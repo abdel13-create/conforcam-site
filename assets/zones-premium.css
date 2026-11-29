@@ -1,0 +1,129 @@
+/* Habillage visuel premium de /zones-intervention/ — CSS seul : aucun texte, titre, balise ou lien modifié */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:#06192a;
+  isolation:isolate;
+}
+
+/* Diaporama de fond : photos réelles d'installations ConforCam, changement toutes les 6 s */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-size:cover;
+  background-position:center;
+  background-image:url("hero.jpg");
+  animation:zones-diapo 24s steps(1,end) infinite;
+}
+
+/* Voile sombre dégradé pour garder la lisibilité du texte */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(6,25,42,.55) 0%,rgba(6,25,42,.88) 75%,#06192a 100%);
+}
+
+/* Les 4 photos se succèdent (une par tranche de 6 s), sans rechargement de la page */
+@keyframes zones-diapo{
+  0%   {background-image:url("realisations-photos/07-bianchi-reolink.jpg");}
+  25%  {background-image:url("realisations-photos/08-drips-solaire.jpg");}
+  50%  {background-image:url("realisations-photos/06-bianchi-angle.jpg");}
+  75%  {background-image:url("hero.jpg");}
+  100% {background-image:url("realisations-photos/07-bianchi-reolink.jpg");}
+}
+
+.hero .inner{position:relative;z-index:1;}
+.hero .tag{
+  display:inline-block;
+  padding:6px 14px;
+  border:1px solid rgba(155,205,235,.45);
+  border-radius:999px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:12px;
+  color:#bfe0f2;
+  background:rgba(10,42,68,.45);
+  backdrop-filter:blur(4px);
+}
+.hero h1{
+  text-shadow:0 2px 24px rgba(0,0,0,.35);
+  letter-spacing:-.01em;
+}
+.hero p{color:#dbe9f2;}
+
+/* Bouton principal plus premium */
+.hero .btn,
+.btn{
+  transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  box-shadow:0 10px 30px -12px rgba(47,134,189,.7);
+}
+.hero .btn:hover,
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 36px -12px rgba(47,134,189,.9);
+}
+
+/* Cartes d'arrondissements : cadre net, léger relief */
+.cards{gap:20px;}
+.card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(14,52,84,.85),rgba(8,30,50,.92));
+  border:1px solid rgba(79,150,196,.28);
+  border-radius:16px;
+  padding:26px 26px 24px;
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.6);
+  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  left:26px;
+  top:0;
+  width:44px;
+  height:3px;
+  border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,#2f86bd,#9fd3ee);
+}
+.card:hover{
+  border-color:#2f86bd;
+  transform:translateY(-3px);
+  box-shadow:0 24px 46px -24px rgba(47,134,189,.55);
+}
+.card h3{color:#eaf5fb;letter-spacing:-.005em;}
+.card p{color:#b9d0df;}
+
+/* Liens des communes voisines : pastilles élégantes */
+.links{display:flex;flex-wrap:wrap;gap:10px;}
+.links a{
+  display:inline-block;
+  padding:9px 16px;
+  border:1px solid rgba(79,150,196,.35);
+  border-radius:999px;
+  background:rgba(10,42,68,.5);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.links a:hover{
+  background:rgba(47,134,189,.22);
+  border-color:#2f86bd;
+}
+
+/* Questions fréquentes : bloc sobre */
+.faq details{
+  border:1px solid rgba(79,150,196,.25);
+  border-radius:12px;
+  background:rgba(10,42,68,.35);
+  padding:4px 18px;
+  margin-bottom:10px;
+}
+.faq summary{cursor:pointer;padding:12px 0;}
+
+@media (prefers-reduced-motion:reduce){
+  .hero::before{animation:none;opacity:1;transform:none;}
+  .card,.btn,.links a{transition:none;}
+}
