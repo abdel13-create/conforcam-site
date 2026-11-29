@@ -1,65 +1,23 @@
-/* Habillage visuel de /zones-intervention/ — CSS seul : aucun texte, titre, balise ou lien modifié */
+/* Habillage visuel de /zones-intervention/ */
 
-/* Hero : grille deux colonnes, texte à gauche, photo à droite */
+/* Hero : grille texte + diaporama */
+.hero{
+  background:
+    radial-gradient(circle at 85% 25%,#0c4b7b 0,transparent 36%),
+    linear-gradient(130deg,#020b14,#061c31);
+  overflow:hidden;
+}
 @media (min-width:900px){
   .hero{
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:1.1fr 1fr;
     align-items:center;
     min-height:520px;
-    background:
-      radial-gradient(circle at 85% 25%,#0c4b7b 0,transparent 36%),
-      linear-gradient(130deg,#020b14,#061c31);
-    overflow:hidden;
   }
-  .hero .inner{
-    position:relative;
-    z-index:2;
-  }
-  /* Bloc photo à droite */
-  .hero::before{
-    content:"";
-    display:block;
-    order:3;
-    width:100%;
-    height:100%;
-    min-height:520px;
-    background-size:cover;
-    background-position:center 30%;
-    background-image:url("realisations-photos/01-bianchi-pose.jpg");
-    animation:zones-diapo 12s steps(1,end) infinite;
-  }
-  .hero .inner{order:1;}
-  .hero::after{order:2;}
-  /* Dégradé de fondu entre le texte et la photo */
-  .hero::after{
-    content:"";
-    position:absolute;
-    top:0;
-    left:50%;
-    width:200px;
-    height:100%;
-    z-index:1;
-    background:linear-gradient(90deg,#020b14,transparent);
-    pointer-events:none;
-  }
+  .hero .inner{padding:60px 6% 60px 9%;}
 }
-
-@keyframes zones-diapo{
-  0%   {background-image:url("realisations-photos/01-bianchi-pose.jpg");background-position:center;}
-  50%  {background-image:url("realisations-photos/08-drips-solaire.jpg");background-position:center 30%;}
-  100% {background-image:url("realisations-photos/01-bianchi-pose.jpg");background-position:center;}
-}
-
-/* Mobile : pas de photo, fond sombre simple */
 @media (max-width:899px){
-  .hero{
-    background:
-      radial-gradient(circle at 85% 15%,rgba(47,134,189,.22) 0,transparent 40%),
-      #071d31;
-  }
-  .hero::before,
-  .hero::after{display:none;}
+  .hero .galerie.diaporama{display:none;}
 }
 
 .hero .tag{
@@ -76,6 +34,71 @@
 .hero h1{letter-spacing:-.01em;}
 .hero p{color:#dbe9f2;}
 
+/* Diaporama dans le hero */
+.hero .galerie.diaporama{
+  display:block;
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  position:relative;
+}
+.hero .diaporama figure{
+  display:none;
+  margin:0;
+  border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#071d31,#04111f) padding-box,
+    linear-gradient(135deg,#80d3ff,#1d587f 45%,#159fff) border-box;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 0 45px rgba(21,159,255,.22),0 20px 50px rgba(0,0,0,.35);
+}
+.hero .diaporama figure.actif{
+  display:block;
+  animation:fondu .6s ease;
+}
+.hero .diaporama img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+.hero .diaporama figcaption{
+  padding:16px 18px 18px;
+  background:rgba(2,11,20,.55);
+  color:#f4f9fd;
+  border-top:1px solid #174566;
+  line-height:1.5;
+}
+.hero .diaporama figcaption strong{
+  color:#80d3ff;
+  font-size:15px;
+}
+.hero .diaporama-fleche{
+  position:absolute;
+  top:38%;
+  z-index:3;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:rgba(2,11,20,.55);
+  color:#fff;
+  font-size:26px;
+  line-height:44px;
+  text-align:center;
+  cursor:pointer;
+}
+.hero .diaporama-fleche:hover{
+  background:rgba(21,159,255,.45);
+}
+.hero .diaporama-prev{left:10px;}
+.hero .diaporama-next{right:10px;}
+
+@keyframes fondu{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
 /* Boutons */
 .btn{
   transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
@@ -86,7 +109,10 @@
   box-shadow:0 16px 36px -12px rgba(47,134,189,.9);
 }
 
-/* Cartes d'arrondissements : cadre net, léger relief */
+/* Titres h2 bien visibles */
+.content h2{color:#f4f9fd;}
+
+/* Cartes d'arrondissements */
 .cards{gap:20px;}
 .card{
   position:relative;
@@ -115,7 +141,7 @@
 .card h3{color:#eaf5fb;letter-spacing:-.005em;}
 .card p{color:#b9d0df;}
 
-/* Liens des communes voisines : pastilles élégantes */
+/* Liens des communes voisines : pastilles */
 .links{display:flex;flex-wrap:wrap;gap:10px;}
 .links a{
   display:inline-block;
@@ -130,7 +156,7 @@
   border-color:#2f86bd;
 }
 
-/* Questions fréquentes : bloc sobre */
+/* Questions fréquentes */
 .faq details{
   border:1px solid rgba(79,150,196,.25);
   border-radius:12px;
@@ -141,6 +167,5 @@
 .faq summary{cursor:pointer;padding:12px 0;}
 
 @media (prefers-reduced-motion:reduce){
-  .hero::before{animation:none;}
   .card,.btn,.links a{transition:none;}
 }
