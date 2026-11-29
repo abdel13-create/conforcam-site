@@ -1,47 +1,62 @@
 /* Habillage visuel de /zones-intervention/ — CSS seul : aucun texte, titre, balise ou lien modifié */
 
-/* En-tête : fond sombre net, photo encadrée à droite sur ordinateur (le texte reste seul à gauche) */
-.hero{
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 85% 15%,rgba(47,134,189,.22) 0,transparent 40%),
-    #071d31;
+/* Hero : grille deux colonnes, texte à gauche, photo à droite */
+@media (min-width:900px){
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    min-height:520px;
+    background:
+      radial-gradient(circle at 85% 25%,#0c4b7b 0,transparent 36%),
+      linear-gradient(130deg,#020b14,#061c31);
+    overflow:hidden;
+  }
+  .hero .inner{
+    position:relative;
+    z-index:2;
+  }
+  /* Bloc photo à droite, identique au principe de la page d'accueil */
+  .hero::before{
+    content:"";
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:520px;
+    background-size:cover;
+    background-position:center 30%;
+    background-image:url("realisations-photos/08-drips-solaire.jpg");
+    animation:zones-diapo 12s steps(1,end) infinite;
+  }
+  /* Dégradé de fondu entre le texte et la photo */
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:50%;
+    width:200px;
+    height:100%;
+    z-index:1;
+    background:linear-gradient(90deg,#061c31,transparent);
+    pointer-events:none;
+  }
 }
-.hero .inner{position:relative;z-index:1;}
 
-/* Cadre photo à droite : diaporama de 2 installations extérieures réelles */
-.hero::before{
-  content:"";
-  position:absolute;
-  top:50%;
-  right:6%;
-  transform:translateY(-50%);
-  width:min(36%,430px);
-  height:min(72%,400px);
-  border-radius:22px;
-  border:1px solid rgba(159,211,238,.35);
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.7), 0 0 0 6px rgba(47,134,189,.08);
-  background-size:cover;
-  background-position:center 30%;
-  background-image:url("realisations-photos/08-drips-solaire.jpg");
-  animation:zones-diapo 12s steps(1,end) infinite;
-}
 @keyframes zones-diapo{
   0%   {background-image:url("realisations-photos/08-drips-solaire.jpg");}
-  50%  {background-image:url("realisations-photos/07-bianchi-reolink.jpg");background-position:center;}
+  50%  {background-image:url("realisations-photos/01-bianchi-pose.jpg");background-position:center;}
   100% {background-image:url("realisations-photos/08-drips-solaire.jpg");}
 }
 
-/* Le texte reste sur la moitié gauche, pour ne pas passer sous la photo */
-@media (min-width:900px){
-  .hero{padding-right:6%;}
-  .hero .inner{max-width:56%;}
-}
-
-/* Sur téléphone : pas de photo de fond, lecture simple */
+/* Mobile : pas de photo, fond sombre simple */
 @media (max-width:899px){
-  .hero::before{display:none;}
+  .hero{
+    background:
+      radial-gradient(circle at 85% 15%,rgba(47,134,189,.22) 0,transparent 40%),
+      #071d31;
+  }
+  .hero::before,
+  .hero::after{display:none;}
 }
 
 .hero .tag{
