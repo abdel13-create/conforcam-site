@@ -1,44 +1,49 @@
-/* Habillage visuel premium de /zones-intervention/ — CSS seul : aucun texte, titre, balise ou lien modifié */
+/* Habillage visuel de /zones-intervention/ — CSS seul : aucun texte, titre, balise ou lien modifié */
 
+/* En-tête : fond sombre net, photo encadrée à droite sur ordinateur (le texte reste seul à gauche) */
 .hero{
   position:relative;
   overflow:hidden;
-  background:#06192a;
-  isolation:isolate;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(47,134,189,.22) 0,transparent 40%),
+    #071d31;
 }
+.hero .inner{position:relative;z-index:1;}
 
-/* Diaporama de fond : photos réelles d'installations ConforCam, changement toutes les 6 s */
+/* Cadre photo à droite : diaporama de 2 installations extérieures réelles */
 .hero::before{
   content:"";
   position:absolute;
-  inset:0;
-  z-index:-2;
+  top:50%;
+  right:6%;
+  transform:translateY(-50%);
+  width:min(36%,430px);
+  height:min(72%,400px);
+  border-radius:22px;
+  border:1px solid rgba(159,211,238,.35);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7), 0 0 0 6px rgba(47,134,189,.08);
   background-size:cover;
-  background-position:center;
-  background-image:url("hero.jpg");
-  animation:zones-diapo 24s steps(1,end) infinite;
+  background-position:center 30%;
+  background-image:url("realisations-photos/08-drips-solaire.jpg");
+  animation:zones-diapo 12s steps(1,end) infinite;
 }
-
-/* Voile sombre dégradé pour garder la lisibilité du texte */
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:
-    linear-gradient(180deg,rgba(6,25,42,.55) 0%,rgba(6,25,42,.88) 75%,#06192a 100%);
-}
-
-/* Les 4 photos se succèdent (une par tranche de 6 s), sans rechargement de la page */
 @keyframes zones-diapo{
-  0%   {background-image:url("realisations-photos/07-bianchi-reolink.jpg");}
-  25%  {background-image:url("realisations-photos/08-drips-solaire.jpg");}
-  50%  {background-image:url("realisations-photos/06-bianchi-angle.jpg");}
-  75%  {background-image:url("hero.jpg");}
-  100% {background-image:url("realisations-photos/07-bianchi-reolink.jpg");}
+  0%   {background-image:url("realisations-photos/08-drips-solaire.jpg");}
+  50%  {background-image:url("realisations-photos/07-bianchi-reolink.jpg");background-position:center;}
+  100% {background-image:url("realisations-photos/08-drips-solaire.jpg");}
 }
 
-.hero .inner{position:relative;z-index:1;}
+/* Le texte reste sur la moitié gauche, pour ne pas passer sous la photo */
+@media (min-width:900px){
+  .hero{padding-right:6%;}
+  .hero .inner{max-width:56%;}
+}
+
+/* Sur téléphone : pas de photo de fond, lecture simple */
+@media (max-width:899px){
+  .hero::before{display:none;}
+}
+
 .hero .tag{
   display:inline-block;
   padding:6px 14px;
@@ -49,21 +54,15 @@
   font-size:12px;
   color:#bfe0f2;
   background:rgba(10,42,68,.45);
-  backdrop-filter:blur(4px);
 }
-.hero h1{
-  text-shadow:0 2px 24px rgba(0,0,0,.35);
-  letter-spacing:-.01em;
-}
+.hero h1{letter-spacing:-.01em;}
 .hero p{color:#dbe9f2;}
 
-/* Bouton principal plus premium */
-.hero .btn,
+/* Boutons */
 .btn{
   transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
   box-shadow:0 10px 30px -12px rgba(47,134,189,.7);
 }
-.hero .btn:hover,
 .btn:hover{
   transform:translateY(-2px);
   box-shadow:0 16px 36px -12px rgba(47,134,189,.9);
@@ -124,6 +123,6 @@
 .faq summary{cursor:pointer;padding:12px 0;}
 
 @media (prefers-reduced-motion:reduce){
-  .hero::before{animation:none;opacity:1;transform:none;}
+  .hero::before{animation:none;}
   .card,.btn,.links a{transition:none;}
 }
