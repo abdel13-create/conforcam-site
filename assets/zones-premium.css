@@ -36,7 +36,7 @@
   position:relative;
   padding-left:20px;
   font-size:18px;
-  color:#dbe7f0;
+  color:#f4f9fd;
   margin:0;
   line-height:1.5;
 }
@@ -68,7 +68,7 @@
   background:rgba(10,42,68,.45);
 }
 .hero h1{letter-spacing:-.01em;}
-.hero p{color:#dbe9f2;}
+.hero p{color:#f4f9fd;}
 
 /* Diaporama dans le hero */
 .hero .galerie.diaporama{
@@ -175,7 +175,7 @@
   box-shadow:0 24px 46px -24px rgba(47,134,189,.55);
 }
 .card h3{color:#eaf5fb;letter-spacing:-.005em;}
-.card p{color:#b9d0df;}
+.card p{color:#f4f9fd;}
 
 /* Liens des communes voisines : pastilles */
 .links{display:flex;flex-wrap:wrap;gap:10px;}
