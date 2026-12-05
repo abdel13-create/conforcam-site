@@ -953,6 +953,21 @@ background:#2ab9ff;
 .faq-accueil details p{margin:12px 0 0;color:#f4f9fd;}
 @media(max-width:900px){.pourquoi .cartes{grid-template-columns:1fr 1fr;}.etapes{grid-template-columns:1fr 1fr;}.economies-boite{grid-template-columns:1fr;gap:18px;}}
 @media(max-width:600px){.pourquoi .cartes,.etapes{grid-template-columns:1fr;}.economies-boite{padding:24px;}.economies-boite p{font-size:16px;}}
+
+/* Pied de page */
+html body footer{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px 48px;align-items:start;padding:52px 6% 0;background:#01070d;border-top:1px solid #174668;color:#f4f9fd;font-size:15px;line-height:1.6}
+html body footer img{display:block;width:auto;height:70px;object-fit:contain;margin:-6px 0 10px}
+html body footer p{margin:6px 0;color:#f4f9fd}
+html body footer strong{display:block;color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+html body footer a{display:block;width:fit-content;margin:7px 0;color:#f4f9fd;text-decoration:none;opacity:.85;transition:opacity .2s,color .2s}
+html body footer a:hover{opacity:1;color:#8bd7ff}
+html body footer .legal-link{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin:22px 0 0;padding:18px 0 24px;border-top:1px solid #12324b;font-size:13px;opacity:.75}
+html body footer .legal-link a{display:inline;margin:0}
+html body footer .pied-liens{grid-column:1/-1;columns:3 230px;column-gap:48px;padding-top:22px;border-top:1px solid #12324b}
+html body footer .pied-liens strong{column-span:all;margin-bottom:12px}
+html body footer .pied-liens a{margin:0 0 9px;break-inside:avoid}
+@media(max-width:750px){html body footer{grid-template-columns:1fr;gap:22px;padding:40px 6% 84px}html body footer .legal-link{padding-bottom:12px}}
+
 </style>
 
 
@@ -1562,13 +1577,10 @@ contact@conforcam.fr
 
 <a href="https://www.facebook.com/profile.php?id=61595587445345" target="_blank" rel="noopener">Facebook ConforCam</a>
 
-<a href="mentions-legales.html">
-Mentions légales
-</a>
 
 </div>
 
-<div>
+<div class="pied-liens">
 <strong>Nos installations à Marseille</strong>
 <a href="camera-surveillance-marseille/">Caméras de surveillance à Marseille</a>
 <a href="installation-camera-marseille/">Installation de caméras à Marseille</a>
@@ -1602,7 +1614,7 @@ Mentions légales
 <a href="articles/">Guides</a>
 </div>
 
-<p class="legal-link"><a href="/mentions-legales.html">Mentions légales</a> · <a href="/qui-sommes-nous/">Qui sommes-nous</a> · ConforCam, SIRET 130 451 636 00018</p>
+<p class="legal-link"><a href="/mentions-legales.html">Mentions légales</a><a href="/qui-sommes-nous/">Qui sommes-nous</a><span>ConforCam · SIRET 130 451 636 00018</span></p>
 </footer>
 
 
