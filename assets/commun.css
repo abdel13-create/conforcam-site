@@ -54,7 +54,5 @@ html body footer .pied-liens a{margin:0 0 9px;break-inside:avoid}
 
 /* Slogan à côté du logo */
 html body header>a:first-of-type{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
-html body header>a:first-of-type::after{content:"Une vision\A pour votre confort";white-space:pre;display:block;padding-left:12px;border-left:1px solid rgba(139,215,255,.45);color:#f4f9fd;font-family:Poppins,Arial,sans-serif;font-size:11px;font-weight:600;line-height:1.35;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:750px){html body header>a:first-of-type{gap:9px}html body header>a:first-of-type::after{font-size:9.5px;letter-spacing:.11em;padding-left:9px}}
-@media(max-width:375px){html body header>a:first-of-type img{width:116px}html body header>a:first-of-type::after{font-size:8.5px;letter-spacing:.08em;padding-left:8px}html body header>a:first-of-type{gap:8px}}
-@media(max-width:340px){html body header>a:first-of-type::after{display:none}}
+@media(max-width:750px){html body header>a:first-of-type{gap:9px}}
+@media(max-width:375px){html body header>a:first-of-type img{width:116px}html body header>a:first-of-type{gap:8px}}
