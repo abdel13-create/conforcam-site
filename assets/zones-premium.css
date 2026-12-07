@@ -205,3 +205,9 @@
 @media (prefers-reduced-motion:reduce){
   .card,.btn,.links a{transition:none;}
 }
+
+/* Diaporama du hero, sur ordinateur : même format et même taille que sur l'accueil */
+@media (min-width:900px){
+  .hero .galerie.diaporama{max-width:520px;}
+  .hero .diaporama img{height:auto;aspect-ratio:4/3;}
+}
