@@ -17,7 +17,7 @@ name="description"
 content="Installation de caméras de surveillance et alarmes sans abonnement à Marseille et dans les Bouches-du-Rhône. Devis gratuit ConforCam."
 >
 
-<link rel="preload" as="image" href="assets/realisations-photos/00-accueil-hero-conforcam-mobile.webp" imagesrcset="assets/realisations-photos/00-accueil-hero-conforcam-mobile.webp 600w, assets/realisations-photos/00-accueil-hero-conforcam.webp 1080w" imagesizes="(max-width:750px) 40vw, 50vw" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional"></noscript>
+<link rel="preload" as="image" href="assets/realisations-photos/09-particulier-solaire-pose-420.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" href="assets/realisations-photos/00-accueil-hero-conforcam-mobile.webp" imagesrcset="assets/realisations-photos/00-accueil-hero-conforcam-mobile.webp 600w, assets/realisations-photos/00-accueil-hero-conforcam.webp 1080w" imagesizes="(max-width:750px) 40vw, 50vw" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=optional"></noscript>
 <style>
 
 :root{
@@ -856,10 +856,25 @@ background:#2ab9ff;
 .hero .bouton-secondaire{background:#061323;border:1px solid #4b6888;color:white;}
 }
 
+@media(min-width:901px){
+.hero-image{display:flex!important;flex-direction:column;align-items:center;justify-content:center;height:100%!important;}
+.hero-titre-diapo{width:86%;max-width:620px;margin:0 auto 24px;}
+.hero-image #diaporama{display:block!important;width:86%!important;max-width:620px!important;margin:0 auto!important;}
+.hero-image #diaporama figure:not(.actif){display:none!important;}
+.hero-image #diaporama figure{display:block!important;opacity:1!important;}
+.hero-image #diaporama figure img{height:auto!important;width:100%!important;aspect-ratio:4/3;}
+}
 @media(max-width:600px){
 .hero{grid-template-columns:1fr;min-height:auto;align-items:stretch;}
 .hero-texte{padding:34px 5%;}
-.hero-image{display:block;height:300px;min-height:300px;}
+.hero-image{display:block;height:auto;min-height:0;}
+.hero-image #diaporama{width:88%!important;max-width:420px!important;margin:0 auto!important;}
+.hero-titre-diapo{width:88%;margin:0 auto 22px;}
+.hero-image{height:auto!important;max-height:none!important;overflow:visible!important;}
+.hero-image #diaporama figure{height:auto!important;min-height:0!important;}
+.hero-image #diaporama figure img{height:auto!important;aspect-ratio:4/3;}
+.hero-image #diaporama,.hero-image #diaporama img{position:relative!important;inset:auto!important;}
+.hero-image::before{display:none;}
 .hero h1{font-size:25px;letter-spacing:-.5px;margin:0 0 16px;line-height:1.15;}
 .hero .liste-hero{margin:0 0 20px;gap:10px;}
 .hero .liste-hero li{font-size:17px;line-height:1.45;padding-left:16px;}
@@ -1055,11 +1070,111 @@ Devis gratuit
 
 <div class="hero-image">
 
-<img width="1080" height="2340" fetchpriority="high"
-srcset="assets/realisations-photos/00-accueil-hero-conforcam-mobile.webp 600w, assets/realisations-photos/00-accueil-hero-conforcam.webp 1080w" sizes="(max-width:750px) 40vw, 50vw" src="assets/realisations-photos/00-accueil-hero-conforcam.webp"
-style="object-position:50% 18%"
-alt="Technicien ConforCam installant une caméra de surveillance chez un particulier à Marseille"
->
+<div class="hero-titre-diapo">
+<span class="surtitre">
+Nos réalisations
+</span>
+
+<h2>
+Des installations réelles
+</h2>
+</div>
+
+
+<div class="galerie diaporama" id="diaporama" style="display:block;width:500px;max-width:100%;margin:0 auto;position:relative;">
+
+<figure>
+<picture><source media="(max-width:900px)" srcset="assets/realisations-photos/09-particulier-solaire-pose-420.webp"><img width="720" height="1279" fetchpriority="high" src="assets/realisations-photos/09-particulier-solaire-pose.webp" style="object-position:50% 30%"
+alt="Technicien ConforCam fixant une caméra de surveillance solaire motorisée sur la façade d’une maison à Marseille"></picture>
+<figcaption>
+<strong>Maison d’un particulier, Marseille</strong><br>Pose d’une caméra solaire motorisée en façade
+</figcaption>
+</figure>
+
+<figure>
+<img width="1000" height="1776" loading="lazy" decoding="async" src="assets/realisations-photos/10-particulier-solaire-reglage.webp" style="object-position:50% 30%"
+alt="Réglage de l’orientation d’une caméra extérieure sans fil par un technicien ConforCam à Marseille">
+<figcaption>
+<strong>Maison d’un particulier, Marseille</strong><br>Réglage de l’orientation de la caméra
+</figcaption>
+</figure>
+
+<figure>
+<img width="1000" height="558" src="assets/realisations-photos/01-bianchi-pose.webp" style="object-position:50% 50%"
+alt="Installation de 4 caméras filaires chez Jacques Bianchi à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>4 caméras filaires et enregistreur NVR
+</figcaption>
+</figure>
+
+<figure>
+<img width="1000" height="686" src="assets/realisations-photos/02-bianchi-enseigne.webp" style="object-position:50% 50%"
+alt="Pose d'une caméra dôme dans la boutique Jacques Bianchi à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Pose d'une caméra dôme en boutique
+</figcaption>
+</figure>
+
+<figure>
+<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/03-bianchi-chantier.webp" style="object-position:50% 62%"
+alt="Passage des câbles lors d'une installation de vidéosurveillance à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Passage des câbles et raccordement
+</figcaption>
+</figure>
+
+<figure>
+<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/04-bianchi-plafond.webp" style="object-position:50% 45%"
+alt="Caméra dôme intérieure installée au plafond à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Caméra dôme intérieure au plafond
+</figcaption>
+</figure>
+
+<figure>
+<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/05-bianchi-pierre.webp" style="object-position:50% 50%"
+alt="Caméra de surveillance intégrée sur un mur en pierre à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Intégration discrète sur mur en pierre
+</figcaption>
+</figure>
+
+<figure>
+<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/06-bianchi-angle.webp" style="object-position:50% 45%"
+alt="Caméra couvrant l'angle d'une boutique à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Couverture des angles de la boutique
+</figcaption>
+</figure>
+
+<figure>
+<img width="1000" height="817" loading="lazy" decoding="async" src="assets/realisations-photos/07-bianchi-reolink.webp" style="object-position:50% 45%"
+alt="Caméra de surveillance intérieure supplémentaire à Marseille">
+<figcaption>
+<strong>Jacques Bianchi, Marseille</strong><br>Caméra intérieure supplémentaire
+</figcaption>
+</figure>
+
+<figure>
+<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/08-drips-solaire.webp" style="object-position:50% 32%"
+alt="Caméra extérieure autonome à panneau solaire à l'hôtel Le Drips à Marseille">
+<figcaption>
+<strong>Hôtel Le Drips, Marseille</strong><br>3 caméras extérieures à panneaux solaires
+</figcaption>
+</figure>
+
+<figure>
+<img width="1080" height="2340" loading="lazy" decoding="async" src="assets/realisations-photos/00-accueil-hero-conforcam.webp" style="object-position:50% 18%"
+alt="Technicien ConforCam installant une caméra sans fil solaire chez un particulier à Marseille">
+<figcaption>
+<strong>Installation chez un particulier</strong><br>Caméra sans fil alimentée par panneau solaire
+</figcaption>
+</figure>
+
+
+<button type="button" class="diaporama-fleche diaporama-prev" aria-label="Photo précédente">&#8249;</button>
+<button type="button" class="diaporama-fleche diaporama-next" aria-label="Photo suivante">&#8250;</button>
+</div>
 
 </div>
 
@@ -1189,109 +1304,6 @@ Sans abonnement, plus aucune mensualité
 </section>
 
 <section class="section realisations" id="realisations">
-
-<span class="surtitre">
-Nos réalisations
-</span>
-
-<h2>
-Des installations réelles
-</h2>
-
-<div class="galerie diaporama" id="diaporama" style="display:block;width:500px;max-width:100%;margin:0 auto;position:relative;">
-
-<figure>
-<img width="1000" height="1776" src="assets/realisations-photos/09-particulier-solaire-pose.webp" style="object-position:50% 30%"
-alt="Technicien ConforCam fixant une caméra de surveillance solaire motorisée sur la façade d’une maison à Marseille">
-<figcaption>
-<strong>Maison d’un particulier, Marseille</strong><br>Pose d’une caméra solaire motorisée en façade
-</figcaption>
-</figure>
-
-<figure>
-<img width="1000" height="1776" loading="lazy" decoding="async" src="assets/realisations-photos/10-particulier-solaire-reglage.webp" style="object-position:50% 30%"
-alt="Réglage de l’orientation d’une caméra extérieure sans fil par un technicien ConforCam à Marseille">
-<figcaption>
-<strong>Maison d’un particulier, Marseille</strong><br>Réglage de l’orientation de la caméra
-</figcaption>
-</figure>
-
-<figure>
-<img width="1000" height="558" src="assets/realisations-photos/01-bianchi-pose.webp" style="object-position:50% 50%"
-alt="Installation de 4 caméras filaires chez Jacques Bianchi à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>4 caméras filaires et enregistreur NVR
-</figcaption>
-</figure>
-
-<figure>
-<img width="1000" height="686" src="assets/realisations-photos/02-bianchi-enseigne.webp" style="object-position:50% 50%"
-alt="Pose d'une caméra dôme dans la boutique Jacques Bianchi à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Pose d'une caméra dôme en boutique
-</figcaption>
-</figure>
-
-<figure>
-<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/03-bianchi-chantier.webp" style="object-position:50% 62%"
-alt="Passage des câbles lors d'une installation de vidéosurveillance à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Passage des câbles et raccordement
-</figcaption>
-</figure>
-
-<figure>
-<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/04-bianchi-plafond.webp" style="object-position:50% 45%"
-alt="Caméra dôme intérieure installée au plafond à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Caméra dôme intérieure au plafond
-</figcaption>
-</figure>
-
-<figure>
-<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/05-bianchi-pierre.webp" style="object-position:50% 50%"
-alt="Caméra de surveillance intégrée sur un mur en pierre à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Intégration discrète sur mur en pierre
-</figcaption>
-</figure>
-
-<figure>
-<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/06-bianchi-angle.webp" style="object-position:50% 45%"
-alt="Caméra couvrant l'angle d'une boutique à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Couverture des angles de la boutique
-</figcaption>
-</figure>
-
-<figure>
-<img width="1000" height="817" loading="lazy" decoding="async" src="assets/realisations-photos/07-bianchi-reolink.webp" style="object-position:50% 45%"
-alt="Caméra de surveillance intérieure supplémentaire à Marseille">
-<figcaption>
-<strong>Jacques Bianchi, Marseille</strong><br>Caméra intérieure supplémentaire
-</figcaption>
-</figure>
-
-<figure>
-<img width="738" height="1600" loading="lazy" decoding="async" src="assets/realisations-photos/08-drips-solaire.webp" style="object-position:50% 32%"
-alt="Caméra extérieure autonome à panneau solaire à l'hôtel Le Drips à Marseille">
-<figcaption>
-<strong>Hôtel Le Drips, Marseille</strong><br>3 caméras extérieures à panneaux solaires
-</figcaption>
-</figure>
-
-<figure>
-<img width="1080" height="2340" loading="lazy" decoding="async" src="assets/realisations-photos/00-accueil-hero-conforcam.webp" style="object-position:50% 18%"
-alt="Technicien ConforCam installant une caméra sans fil solaire chez un particulier à Marseille">
-<figcaption>
-<strong>Installation chez un particulier</strong><br>Caméra sans fil alimentée par panneau solaire
-</figcaption>
-</figure>
-
-
-<button type="button" class="diaporama-fleche diaporama-prev" aria-label="Photo précédente">&#8249;</button>
-<button type="button" class="diaporama-fleche diaporama-next" aria-label="Photo suivante">&#8250;</button>
-</div>
 
 <div style="text-align:center;margin-top:40px;">
 <a href="#rappel" class="bouton bouton-principal">Demander un devis gratuit</a>
