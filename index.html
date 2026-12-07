@@ -848,38 +848,6 @@ background:#2ab9ff;
 }
 .hero .bouton-principal{padding:19px 28px;font-size:21px;}
 .hero .bouton-secondaire{padding:18px 26px;font-size:19px;}
-/* Accueil : avantages en cartes */
-.hero .liste-hero.cartes-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 30px;max-width:620px;}
-.hero .cartes-hero li{display:flex;flex-direction:column;gap:8px;margin:0;padding:16px;font-size:16px;line-height:1.35;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(148,190,255,.18);border-radius:16px;}
-.hero .cartes-hero li::before{content:none;}
-.hero .cartes-hero .icone-hero{display:flex;color:#7cc4ff;}
-.hero .cartes-hero .icone-hero svg{width:22px;height:22px;}
-.hero .cartes-hero .texte-carte{display:flex;flex-direction:column;gap:3px;}
-.hero .cartes-hero .texte-carte strong{font-size:18.5px;font-weight:600;color:#f4f9fd;}
-.hero .cartes-hero .texte-carte span{font-size:15.5px;line-height:1.4;color:#a9bcd2;}
-.hero .cartes-hero li.carte-sans-abo{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(52,211,153,.16),rgba(52,211,153,.04));border-color:rgba(52,211,153,.38);}
-.hero .cartes-hero .carte-sans-abo .icone-hero{flex:0 0 46px;height:46px;align-items:center;justify-content:center;border-radius:12px;background:rgba(52,211,153,.18);color:#6ee7b7;}
-.hero .cartes-hero .carte-sans-abo .texte-carte strong{font-size:19px;font-weight:700;color:#ecfdf5;}
-.hero .cartes-hero .carte-sans-abo .texte-carte span{font-size:14.5px;line-height:1.35;color:#a7f3d0;}
-.hero .actions .bouton{gap:10px;border-radius:14px;}
-.hero .actions .bouton-secondaire{border-color:rgba(148,190,255,.3);background:rgba(255,255,255,.02);}
-@media(max-width:600px){
-.hero .hero-texte{background:radial-gradient(90% 45% at 50% 0%,rgba(18,58,115,.85),transparent 72%);}
-.hero .hero-texte h1{text-align:center;font-size:26px;}
-.hero .liste-hero.cartes-hero{gap:10px;margin:0 0 20px;}
-.hero .cartes-hero li{padding:13px;gap:7px;}
-.hero .cartes-hero .texte-carte strong{font-size:16.5px;}
-.hero .cartes-hero .texte-carte span{font-size:14px;line-height:1.38;}
-.hero .cartes-hero li.carte-sans-abo{padding:14px;}
-.hero .cartes-hero .carte-sans-abo .icone-hero{flex-basis:42px;height:42px;}
-.hero .cartes-hero .carte-sans-abo .texte-carte strong{font-size:17px;}
-.hero .cartes-hero .carte-sans-abo .texte-carte span{font-size:13.5px;line-height:1.35;}
-}
-@media(max-width:360px){
-.hero .cartes-hero li{padding:11px;}
-.hero .cartes-hero .texte-carte strong{font-size:15px;}
-.hero .cartes-hero .texte-carte span{font-size:13px;}
-}
 
 @media(max-width:600px){
 .hero{grid-template-columns:1fr;min-height:auto;align-items:stretch;}
@@ -1056,22 +1024,22 @@ Installation de caméras de surveillance<br>
 et d’alarmes à <span>Marseille</span>
 </h1>
 
-<ul class="liste-hero cartes-hero">
-<li class="carte-sans-abo"><span class="icone-hero" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><span class="texte-carte"><strong>Sans abonnement</strong> <span>aucune mensualité imposée</span></span></li>
-<li><span class="icone-hero" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="texte-carte"><strong>Devis gratuit</strong> <span>Étude personnalisée de vos besoins, sur place</span></span></li>
-<li><span class="icone-hero" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><span class="texte-carte"><strong>Matériel garanti 2 ans</strong> <span>Installation réalisée par notre équipe</span></span></li>
-<li><span class="icone-hero" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="texte-carte"><strong>Intervention sous 24 h</strong> <span>À Marseille et en région PACA</span></span></li>
-<li><span class="icone-hero" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 9.5h6M8 13h5M15.5 8a4.5 4.5 0 1 0 0 8"/></svg></span><span class="texte-carte"><strong>Tarif fixé avant l’intervention</strong> <span>Sans frais imprévus</span></span></li>
+<ul class="liste-hero">
+<li>Sans abonnement — aucune mensualité imposée</li>
+<li>Devis gratuit et étude de vos besoins sur place</li>
+<li>Matériel garanti 2 ans — installation réalisée par nos soins</li>
+<li>Intervention sous 24 h à Marseille et en région PACA</li>
+<li>Tarif fixé avant l’intervention — aucune mauvaise surprise</li>
 </ul>
 
 <div class="actions">
 
 <a class="bouton bouton-principal" href="tel:+33770470218">
-<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> 07 70 47 02 18
+📞 07 70 47 02 18
 </a>
 
 <a class="bouton bouton-secondaire" href="#rappel">
-Demander un devis gratuit <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+Devis gratuit
 </a>
 
 </div>
