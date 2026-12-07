@@ -218,3 +218,8 @@
   .hero .inner{padding-top:40px;}
   .hero .galerie.diaporama{margin-top:40px;margin-left:0;}
 }
+
+/* Sur mobile, le diaporama garde un format 4/3 (et non la hauteur réelle de la photo) */
+@media (max-width:899px){
+  .hero .diaporama img{height:auto;aspect-ratio:4/3;}
+}
