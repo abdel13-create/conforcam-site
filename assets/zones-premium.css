@@ -211,3 +211,10 @@
   .hero .galerie.diaporama{max-width:520px;}
   .hero .diaporama img{height:auto;aspect-ratio:4/3;}
 }
+
+/* Sur ordinateur, texte et diaporama démarrent en haut du hero (et non centrés verticalement) */
+@media (min-width:900px){
+  .hero{align-items:start;}
+  .hero .inner{padding-top:40px;}
+  .hero .galerie.diaporama{margin-top:40px;margin-left:0;}
+}
