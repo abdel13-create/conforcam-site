@@ -2,7 +2,7 @@
    menu sur téléphone, formulaire de devis, cookies, mesure d'audience et suivi des appels. */
 (function(){
 var GA='G-CK7Z43CXJ9', FORMSPREE='https://formspree.io/f/xdeelpbj', WA='33770470218';
-var accueil = location.pathname === '/' || location.pathname === '/index.html';
+var accueil = location.pathname === '/' || location.pathname === '/index.html' || document.body.hasAttribute('data-accueil');
 
 function evt(nom, p){ if(typeof window.gtag === 'function'){ window.gtag('event', nom, p || {}); } }
 
