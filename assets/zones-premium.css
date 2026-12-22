@@ -176,6 +176,9 @@
 }
 .card h3{color:#eaf5fb;letter-spacing:-.005em;}
 .card p{color:#f4f9fd;}
+.card p{line-height:2;}
+.card p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(159,211,238,.55);text-underline-offset:4px;padding:4px 0;}
+.card p a:hover{color:#9fd3ee;}
 
 /* Liens des communes voisines : pastilles */
 .links{display:flex;flex-wrap:wrap;gap:10px;}
